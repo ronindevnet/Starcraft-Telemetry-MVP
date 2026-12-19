@@ -1,0 +1,6 @@
+ipykernel
+nbconvert
+joblib
+matplotlib
+pandas
+scikit-learn==1.10.0

@@ -1,0 +1,9 @@
+Flask
+Flask-Cors
+flask-openapi3[swagger]
+pydantic
+joblib
+numpy
+pandas
+scikit-learn==1.10.0
+pytest

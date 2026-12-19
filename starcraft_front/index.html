@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="styles.css">
+
+    <title>Nível de Habilidade - StarCraft II</title>
+</head>
+
+<body>
+    <!-- Cabeçalho de informações do sistema -->
+    <header>
+        <div class="title">
+            <h1>Nível de Habilidade - StarCraft II</h1>
+        </div>
+        <div class="banner">
+            <h2>Classificação de jogadores</h2>
+            <p>Ajuste os controles com a telemetria de uma partida para estimar o nível do jogador com machine learning.</p>
+            <p class="dataset-info">
+                <i class="bi bi-database"></i>
+                Modelo baseado no dataset
+                <a href="https://archive.ics.uci.edu/dataset/272/skillcraft1+master+table+dataset"
+                    target="_blank" rel="noopener">SkillCraft1 Master Table</a>
+                (UCI, 2013), com a telemetria de partidas de 3.395 jogadores de StarCraft II,
+                da liga Bronze ao nível profissional.
+            </p>
+        </div>
+    </header>
+
+    <!-- Conteúdo normal (exibido quando o servidor está disponível) -->
+    <main id="mainContent">
+        <!-- Preenchimento automático com perfis de exemplo -->
+        <section class="examples">
+            <span>Começar com um exemplo:</span>
+            <button type="button" class="addBtn small" onclick="fillExample('beginner')">Iniciante</button>
+            <button type="button" class="addBtn small" onclick="fillExample('intermediate')">Intermediário</button>
+            <button type="button" class="addBtn small" onclick="fillExample('advanced')">Avançado</button>
+        </section>
+
+        <!-- Os campos são criados pelo scripts.js a partir da lista FIELDS -->
+        <form id="telemetryForm" class="card">
+            <div id="fields" class="fields"></div>
+            <div class="actions">
+                <button type="submit" id="submitBtn" class="addBtn">Classificar jogador</button>
+            </div>
+        </form>
+
+        <!-- Resultado da predição ou mensagem de erro -->
+        <section id="result" class="card result" aria-live="polite" hidden>
+            <img id="resultBadge" class="result-badge" alt="">
+            <div>
+                <p id="resultLabel" class="result-label"></p>
+                <p id="resultLevel" class="result-level"></p>
+                <p id="resultText"></p>
+            </div>
+        </section>
+
+        <!-- Comparação com os jogadores do dataset (radar.js) -->
+        <section id="comparison" class="card" hidden>
+            <h3 id="comparisonTitle"></h3>
+            <div class="comparison-content">
+                <div>
+                    <div class="legend">
+                        <span><i class="legend-mark player"></i>Jogador informado</span>
+                        <span><i class="legend-mark typical"></i><span id="typicalLegend"></span></span>
+                    </div>
+                    <svg id="radar" role="img" aria-label="Gráfico de radar. Os valores estão na lista ao lado."></svg>
+                </div>
+                <ul id="comparisonList"></ul>
+            </div>
+            <p class="comparison-note">
+                No radar, cada eixo mostra a porcentagem de <strong>todos</strong> os jogadores do dataset que
+                ficam atrás: quanto mais perto da borda, mais avançado. Latência e intervalo entre PACs são
+                invertidos, pois valores menores são melhores. O gráfico compara jogadores, mas não explica a
+                decisão do modelo.
+            </p>
+        </section>
+
+        <footer class="page-footer">
+            <p>Estimativa estatística: o modelo acerta cerca de 62% dos casos, e quase todos os erros são entre níveis vizinhos.</p>
+            <button type="button" class="docs-link" onclick="openDocs()">
+                <i class="bi bi-journal-code"></i> Documentação da API
+            </button>
+        </footer>
+    </main>
+
+    <!-- Estado de servidor offline (exibido quando a API não responde) -->
+    <section id="offlineNotice">
+        <div class="offline-card">
+            <h2>Servidor está offline</h2>
+            <p>Não foi possível conectar à API em <code>http://127.0.0.1:5000</code>.</p>
+            <p>Para inicializar o servidor no Windows, dê um duplo-clique no
+                <code>run.bat</code> da pasta <code>starcraft_api</code>.
+                Ou, com o ambiente virtual ativado, execute no terminal:</p>
+            <pre>cd starcraft_api
+python app.py</pre>
+            <p>Com o servidor no ar, clique em <strong>Tentar novamente</strong>.</p>
+            <button type="button" class="addBtn" onclick="refresh()">Tentar novamente</button>
+        </div>
+    </section>
+
+    <script src="radar.js"></script>
+    <script src="scripts.js"></script>
+</body>
+
+</html>

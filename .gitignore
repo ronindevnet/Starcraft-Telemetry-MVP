@@ -1,0 +1,11 @@
+# Ambiente virtual
+.venv/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Logs gerados em tempo de execução
+log/
+.ipynb_checkpoints/

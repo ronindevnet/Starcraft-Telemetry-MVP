@@ -1,0 +1,546 @@
+/*
+  Tema escuro inspirado no site oficial de StarCraft II: fundo azul quase preto,
+  títulos largos em maiúsculas, bordas azuis com brilho e botão principal dourado.
+*/
+:root {
+    --bg: #01060e;
+    --panel: #06111f;
+    --panel-light: #0c2038;
+    --border: #1d4674;
+    --line: #14304f;
+
+    --heading: #ffffff;
+    --text: #cce6ff;
+    --muted: #8fb0d0;
+
+    --blue: #3987e5;
+    --glow: rgba(57, 135, 229, 0.55);
+    --gold: #ffdd99;
+    --gold-border: #c98500;
+    --error: #ff7a6b;
+
+    --font-title: "Michroma", "Eurostile Extended", "Arial Black", sans-serif;
+    --font-text: "Source Sans 3", "Segoe UI", Tahoma, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    font-family: var(--font-text);
+    font-size: 17px;
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse 900px 480px at 50% 0, rgba(35, 96, 170, 0.45), transparent 70%),
+        radial-gradient(ellipse 700px 500px at 100% 60%, rgba(120, 60, 10, 0.16), transparent 70%),
+        var(--bg);
+}
+
+a {
+    color: #6db3ff;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-title);
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--heading);
+    /* a fonte só existe em um peso: o contorno a deixa mais encorpada */
+    -webkit-text-stroke: 0.035em currentColor;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* --- cabeçalho --- */
+header {
+    text-align: center;
+}
+
+.title {
+    position: relative;
+    padding: 22px 16px 26px;
+    background: linear-gradient(rgba(4, 12, 24, 0.95), rgba(12, 32, 56, 0.75));
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* detalhe chanfrado no centro da borda */
+.title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: min(60%, 520px);
+    height: 7px;
+    transform: translateX(-50%);
+    background: linear-gradient(#2f6bb0, #16365c);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%);
+}
+
+.title h1 {
+    margin: 0;
+    font-size: clamp(20px, 3.4vw, 34px);
+    line-height: 1.35;
+    text-shadow: 0 0 24px var(--glow), 0 2px 4px black;
+}
+
+.banner {
+    padding: 36px 20px 10px;
+}
+
+.banner h2 {
+    margin: 0;
+    font-size: clamp(15px, 2vw, 20px);
+}
+
+.banner p {
+    margin: 10px 0 0;
+}
+
+.banner .dataset-info {
+    max-width: 660px;
+    margin: 12px auto 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+main {
+    width: 90%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* --- botões --- */
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.addBtn {
+    padding: 14px 26px;
+    font-family: var(--font-title);
+    font-size: 15px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.9);
+    background: linear-gradient(rgba(0, 0, 0, 0.85), #3a240b);
+    border: 2px solid var(--gold-border);
+    border-radius: 3px;
+    outline: 3px solid #4a2c08;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: 0.2s;
+}
+
+.addBtn:hover {
+    color: white;
+    background: linear-gradient(#2b1a06, #7a4a0c);
+    box-shadow: 0 0 20px rgba(255, 170, 40, 0.45);
+}
+
+.addBtn:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+.addBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.addBtn.small {
+    padding: 9px 14px;
+    font-size: 11px;
+    color: var(--text);
+    background: linear-gradient(#0a1a2e, #12325a);
+    border: 1px solid var(--blue);
+    outline: none;
+    box-shadow: none;
+}
+
+.addBtn.small:hover {
+    color: white;
+    background: linear-gradient(#12325a, #1d5597);
+    box-shadow: 0 0 14px var(--glow);
+}
+
+.addBtn.small:focus-visible {
+    outline: 2px solid var(--gold);
+}
+
+/* --- exemplos --- */
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 0 22px;
+}
+
+/* --- painéis --- */
+.card,
+.offline-card {
+    background: linear-gradient(var(--panel-light), var(--panel) 120px);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--blue);
+    border-radius: 3px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.card {
+    padding: 26px;
+    margin-bottom: 20px;
+}
+
+/* --- formulário --- */
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 28px 40px;
+}
+
+.field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.field-title {
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--heading);
+}
+
+.field-value {
+    min-width: 52px;
+    padding: 2px 10px;
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: white;
+    background-color: #0d2c50;
+    border: 1px solid var(--blue);
+    border-radius: 2px;
+}
+
+.field-limits {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.field small {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+/* --- controle deslizante: --fill é atualizado pelo scripts.js --- */
+.field input[type="range"] {
+    --track: linear-gradient(to right, #1f62b5, #5cb0ff var(--fill, 0%), #16293f var(--fill, 0%));
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 28px;
+    margin: 6px 0 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.field input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 2px;
+    background: var(--track);
+    box-shadow: 0 0 0 1px var(--border);
+}
+
+.field input[type="range"]::-moz-range-track {
+    height: 8px;
+    border-radius: 2px;
+    background: var(--track);
+    box-shadow: 0 0 0 1px var(--border);
+}
+
+.field input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -7px;
+    border: 2px solid #a9d6ff;
+    border-radius: 50%;
+    background: radial-gradient(circle, white 0 18%, #1f6fd0 45%, #0b2a52);
+    box-shadow: 0 0 12px var(--glow);
+}
+
+.field input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #a9d6ff;
+    border-radius: 50%;
+    background: radial-gradient(circle, white 0 18%, #1f6fd0 45%, #0b2a52);
+    box-shadow: 0 0 12px var(--glow);
+}
+
+.actions {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* --- resultado: --tier acompanha a cor do emblema de cada nível --- */
+.result {
+    --tier: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    border-top-color: var(--tier);
+    background:
+        radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--tier) 22%, transparent), transparent 70%),
+        var(--panel);
+}
+
+.result[hidden] {
+    display: none;
+}
+
+.result.level-0 { --tier: #d08a4e; }
+.result.level-1 { --tier: #4aa3ff; }
+.result.level-2 { --tier: #ffc94d; }
+.result.error { --tier: var(--error); }
+
+.result-badge {
+    flex: none;
+    width: clamp(96px, 22vw, 170px);
+    height: auto;
+    filter: drop-shadow(0 0 16px color-mix(in srgb, var(--tier) 55%, transparent));
+}
+
+.result p {
+    margin: 4px 0;
+}
+
+.result-label {
+    color: var(--muted);
+}
+
+.result-level {
+    font-family: var(--font-title);
+    font-size: clamp(19px, 4.4vw, 36px);
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--heading);
+    -webkit-text-stroke: 0.035em currentColor;
+    text-shadow: 0 0 22px color-mix(in srgb, var(--tier) 70%, transparent);
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 20px 16px;
+    }
+
+    .result {
+        gap: 14px;
+    }
+
+    .result-badge {
+        width: 84px;
+    }
+
+    .result-level {
+        font-size: 16px;
+    }
+}
+
+/* --- comparação e radar --- */
+#comparison {
+    --player: #3987e5;
+    --typical: #c98500;
+}
+
+#comparison h3 {
+    margin: 0 0 16px;
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.5;
+    text-align: center;
+}
+
+.comparison-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+    align-items: center;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 20px;
+    font-size: 15px;
+}
+
+.legend-mark {
+    display: inline-block;
+    width: 22px;
+    margin-right: 6px;
+    vertical-align: middle;
+    border-top: 3px solid var(--player);
+}
+
+.legend-mark.typical {
+    border-top: 3px dashed var(--typical);
+}
+
+#radar {
+    display: block;
+    width: 100%;
+}
+
+.radar-grid {
+    fill: none;
+    stroke: #24466b;
+}
+
+.radar-typical {
+    fill: none;
+    stroke: var(--typical);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+}
+
+.radar-player {
+    fill: var(--player);
+    fill-opacity: 0.28;
+    stroke: var(--player);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.radar-dot {
+    fill: var(--player);
+    stroke: var(--panel);
+    stroke-width: 2;
+}
+
+.radar-hit {
+    fill: transparent;
+}
+
+.radar-label {
+    font-size: 14px;
+    fill: var(--text);
+}
+
+.radar-scale {
+    font-size: 10px;
+    fill: var(--muted);
+}
+
+.radar-axis.active .radar-label {
+    font-weight: 600;
+    fill: white;
+}
+
+.radar-axis.active .radar-dot {
+    stroke: white;
+}
+
+#comparisonList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+}
+
+.comparison-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.comparison-item strong {
+    font-weight: 600;
+    color: var(--heading);
+}
+
+.comparison-item.active {
+    background-color: #10294a;
+}
+
+.comparison-note {
+    margin: 18px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+/* --- rodapé --- */
+.page-footer {
+    text-align: center;
+    padding: 10px 0 34px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.docs-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #6db3ff;
+    font-size: 15px;
+    text-decoration: underline;
+}
+
+/* --- aviso de servidor offline --- */
+#offlineNotice {
+    display: none;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+body.offline #mainContent {
+    display: none;
+}
+
+body.offline #offlineNotice {
+    display: flex;
+}
+
+.offline-card {
+    max-width: 640px;
+    padding: 24px 28px;
+    border-top-color: var(--error);
+    line-height: 1.5;
+}
+
+.offline-card h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--error);
+}
+
+.offline-card pre {
+    background-color: #01060e;
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    border-radius: 3px;
+    overflow-x: auto;
+}
