@@ -76,7 +76,8 @@ falha se algum requisito não for atendido. Execute-o sempre que substituir o mo
 
 ## Notebook
 
-`starcraft_ml/SkillCraft_Classificacao.ipynb` pode ser executado no Google Colab ou
+`starcraft_ml/SkillCraft_Classificacao.ipynb` pode ser executado no
+[Google Colab](https://colab.research.google.com/github/ronindevnet/Starcraft-Telemetry-MVP/blob/main/starcraft_ml/SkillCraft_Classificacao.ipynb) ou
 localmente (`pip install -r starcraft_ml/requirements.txt`). Localmente, ele atualiza os
 arquivos de `starcraft_api/machine_learning`.
 
@@ -86,5 +87,5 @@ arquivos de `starcraft_api/machine_learning`.
 ## Dataset
 
 [SkillCraft1 Master Table](https://archive.ics.uci.edu/dataset/272/skillcraft1+master+table+dataset),
-UCI Machine Learning Repository. O notebook lê o arquivo diretamente da URL do UCI;
-`starcraft_ml/data` guarda uma cópia.
+UCI Machine Learning Repository. O notebook lê, por URL, a cópia guardada neste repositório
+em `starcraft_ml/data`.
