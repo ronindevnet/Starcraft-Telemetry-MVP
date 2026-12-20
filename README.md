@@ -6,6 +6,8 @@ O projeto treina um modelo de machine learning que estima o nível de um jogador
 (*Iniciante*, *Intermediário* ou *Avançado*) a partir da telemetria de uma partida,
 e o utiliza em uma aplicação full stack.
 
+**Vídeo de apresentação:** [assista no YouTube](https://youtu.be/qaRcqV5adek)
+
 | Pasta | Conteúdo |
 |---|---|
 | `starcraft_ml` | Notebook com a criação do modelo, da carga dos dados à exportação |
