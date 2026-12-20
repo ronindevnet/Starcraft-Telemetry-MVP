@@ -59,9 +59,9 @@
             </div>
         </section>
 
-        <!-- Comparação com os jogadores do dataset (radar.js) -->
-        <section id="comparison" class="card" hidden>
-            <h3 id="comparisonTitle"></h3>
+        <!-- Comparação com os jogadores do dataset (radar.js), recolhida até o usuário abrir -->
+        <details id="comparison" class="card" hidden>
+            <summary><h3 id="comparisonTitle"></h3></summary>
             <div class="comparison-content">
                 <div>
                     <div class="legend">
@@ -78,7 +78,7 @@
                 invertidos, pois valores menores são melhores. O gráfico compara jogadores, mas não explica a
                 decisão do modelo.
             </p>
-        </section>
+        </details>
 
         <footer class="page-footer">
             <p>Estimativa estatística: o modelo acerta cerca de 62% dos casos, e quase todos os erros são entre níveis vizinhos.</p>

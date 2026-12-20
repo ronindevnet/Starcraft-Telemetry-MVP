@@ -372,8 +372,45 @@ button {
     --typical: #c98500;
 }
 
+#comparison summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    list-style: none;
+    cursor: pointer;
+}
+
+#comparison summary::-webkit-details-marker {
+    display: none;
+}
+
+/* seta que gira quando o painel é aberto */
+#comparison summary::after {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform 0.2s;
+}
+
+#comparison[open] summary::after {
+    transform: translateY(3px) rotate(225deg);
+}
+
+#comparison[open] summary {
+    margin-bottom: 18px;
+}
+
+#comparison summary:hover h3 {
+    color: var(--gold);
+}
+
 #comparison h3 {
-    margin: 0 0 16px;
+    margin: 0;
     font-size: clamp(14px, 2vw, 18px);
     line-height: 1.5;
     text-align: center;
